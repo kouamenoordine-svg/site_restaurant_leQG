@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Le QG Brand Colors */
+  --qg-black: #0D0D0D;
+  --qg-charcoal: #1A1A1A;
+  --qg-dark-brown: #2C1810;
+  --qg-gold: #C9963B;
+  --qg-gold-light: #E8B86D;
+  --qg-gold-dark: #9B7029;
+  --qg-red: #C0392B;
+  --qg-cream: #FDF6EC;
+  --qg-warm-white: #FAF7F2;
+  --qg-text-light: #FFFFFF;
+  --qg-text-muted: rgba(255, 255, 255, 0.65);
+  --qg-text-dark: #111111;
+  
+  /* Shadows */
+  --shadow-gold: 0 8px 32px rgba(201, 150, 59, 0.35);
+  --shadow-dark: 0 16px 64px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
+  
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+  --radius-pill: 9999px;
+  
+  /* Original shadcn tokens mapped to Le QG */
+  --background: #0D0D0D;
+  --foreground: #FFFFFF;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+  --primary: #C9963B;
+  --primary-foreground: #111111;
+  --secondary: #2C1810;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1A1A1A;
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --accent: #C9963B;
+  --accent-foreground: #111111;
+  --destructive: #C0392B;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(201, 150, 59, 0.2);
+  --input: rgba(201, 150, 59, 0.2);
+  --ring: #C9963B;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', 'DM Sans Fallback', sans-serif;
+  --font-serif: 'Playfair Display', 'Playfair Display Fallback', serif;
+  --font-script: 'Great Vibes', cursive;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Le QG Brand Colors */
+  --color-qg-black: #0D0D0D;
+  --color-qg-charcoal: #1A1A1A;
+  --color-qg-dark-brown: #2C1810;
+  --color-qg-gold: #C9963B;
+  --color-qg-gold-light: #E8B86D;
+  --color-qg-gold-dark: #9B7029;
+  --color-qg-red: #C0392B;
+  --color-qg-cream: #FDF6EC;
+  --color-qg-warm-white: #FAF7F2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-scroll {
+  0%, 100% { transform: scaleY(0.6) translateY(0); opacity: 0.5; }
+  50% { transform: scaleY(1) translateY(8px); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-pulse-scroll {
+  animation: pulse-scroll 2s ease-in-out infinite;
+}
